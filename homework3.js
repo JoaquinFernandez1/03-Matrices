@@ -98,7 +98,6 @@ function multiplicarArgumentos() {
   if (arguments.length === 0) {
     return 0;
   }
-
   let resultado = 1;
   for (let i = 0; i < arguments.length; i++) {
     resultado *= arguments[i];
@@ -145,7 +144,6 @@ function mesesDelAño(array) {
   // Tu código:
   let meses = ["Enero", "Marzo", "Noviembre"];
   let resultado = array.filter(mes => meses.includes(mes));
-
   if (meses.every(mes => resultado.includes(mes))) {
     return resultado;
   } else {
@@ -168,19 +166,22 @@ function breakStatement(numero) {
   //devolver: "Se interrumpió la ejecución"
   //Pista: usá el statement 'break'
   // Tu código:
+  function breakStatement(numero) {
   let array = [];
-
+  let interrumpido = false;
   for (let i = 1; i <= 10; i++) {
     numero += 2;
-
     if (numero === i) {
-      return "Se interrumpió la ejecución";
+      interrumpido = true;
+      break;
     }
-
     array.push(numero);
   }
-
+  if (interrumpido) {
+    return "Se interrumpió la ejecución";
+  }
   return array;
+}
 }
 
 function continueStatement(numero) {
@@ -191,16 +192,13 @@ function continueStatement(numero) {
   //Pista: usá el statement 'continue'
   // Tu código:
   let array = [];
-
   for (let i = 1; i <= 10; i++) {
     if (i === 5) {
       continue;
     }
-
     numero += 2;
     array.push(numero);
   }
-
   return array;
 }
 
